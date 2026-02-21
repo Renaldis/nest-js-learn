@@ -17,6 +17,8 @@ export class ReportDto {
   model: number;
   @Expose()
   mileage: number;
+  @Expose()
+  approved: boolean;
 
   /**
    * @Transform di sini berfungsi untuk "meratakan" (flattening) data.
