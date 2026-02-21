@@ -1,0 +1,47 @@
+### Signup/Create User
+POST http://localhost:3000/auth/signup
+Content-Type: application/json
+
+{
+    "email":"renaldis141@gmail.com",
+    "password":"12345678"
+}
+### Signin
+POST http://localhost:3000/auth/signin
+Content-Type: application/json
+
+{
+    "email":"renaldis141@gmail.com",
+    "password":"12345678"
+}
+
+### Get Currently signed in user
+GET http://localhost:3000/auth/whoami
+
+### Sign Out
+POST http://localhost:3000/auth/signout
+
+### Find By Id
+GET http://localhost:3000/auth/1
+
+### Find All By Email
+GET http://localhost:3000/auth
+# GET http://localhost:3000/auth?email=renaldis142@gmail.com
+
+### Delete User by ID
+DELETE http://localhost:3000/auth/14
+
+### Update User by ID
+PATCH  http://localhost:3000/auth/1
+Content-Type: application/json
+
+{
+    "email":"aa2a@aaa.com",
+    "password":"12345678"
+}
+
+### set a color
+GET http://localhost:3000/auth/colors/red
+
+### get the colr
+GET http://localhost:3000/auth/colors
