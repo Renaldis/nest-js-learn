@@ -1,11 +1,10 @@
-import { Module } from '@nestjs/common';
+import { Module, MiddlewareConsumer } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
 import { User } from './user.entity';
 import { AuthService } from './auth.service';
-import { CurrentUserInterceptor } from './interceptors/current-user.interceptors';
-import { APP_INTERCEPTOR } from '@nestjs/core';
+import { CurrentUserMiddleware } from './middlewares/current-user.middleware';
 
 @Module({
   imports: [TypeOrmModule.forFeature([User])], // mengimport Entity trus nanti otomatis bakal generate Repository
@@ -20,10 +19,15 @@ import { APP_INTERCEPTOR } from '@nestjs/core';
      * Interceptor 'CurrentUserInterceptor' akan otomatis berjalan di SETIAP request
      * yang masuk ke UsersController tanpa perlu menulis @UseInterceptors() di setiap method.
      */
-    {
-      provide: APP_INTERCEPTOR,
-      useClass: CurrentUserInterceptor,
-    },
+    // {
+    //   provide: APP_INTERCEPTOR,
+    //   useClass: CurrentUserInterceptor,
+    // },  // interceptor udah tidak digunakan, karena sudah menggunakan CurrentUserMiddleware
   ],
 })
-export class UsersModule {}
+export class UsersModule {
+  // membuat middleware global
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(CurrentUserMiddleware).forRoutes('*');
+  }
+}

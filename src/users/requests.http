@@ -3,7 +3,7 @@ POST http://localhost:3000/auth/signup
 Content-Type: application/json
 
 {
-    "email":"renaldis141@gmail.com",
+    "email":"renaldis143@gmail.com",
     "password":"12345678"
 }
 ### Signin
@@ -11,7 +11,7 @@ POST http://localhost:3000/auth/signin
 Content-Type: application/json
 
 {
-    "email":"renaldis141@gmail.com",
+    "email":"renaldis143@gmail.com",
     "password":"12345678"
 }
 
